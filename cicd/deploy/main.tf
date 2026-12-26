@@ -58,6 +58,10 @@ resource "google_cloud_run_v2_service" "arxiv_browse" {
 
   deletion_protection = false
 
+  # Only the load balancer and internal sources can reach the service; its
+  # run.app address is closed to the internet.
+  ingress = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+
   template {
     service_account  = google_service_account.browse_sa.email
     session_affinity = var.session_affinity
